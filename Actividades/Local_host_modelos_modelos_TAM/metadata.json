@@ -1,0 +1,8 @@
+{
+  "name": "Reconocimiento de Números 0-99",
+  "description": "TAM Lab — Laboratorio Académico Integrado de Teoría del Aprendizaje de Máquina: Scratchpad (MLP, CNN, Regresión Lineal, Coseno, Series Temporales), MNIST (0-99 MLP/CNN + Feature Maps) y CircuitAI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
