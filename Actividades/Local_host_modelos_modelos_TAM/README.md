@@ -5,46 +5,85 @@ Aprendizaje de Máquina. Incluye un Scratchpad con simulaciones, reconocimiento
 de dígitos MNIST del 0 al 99 con MLP y CNN, y CircuitAI para consultas sobre
 circuitos y documentos PDF.
 
-## Requisitos
+## Abrir la aplicación en localhost (Windows)
 
-- Node.js compatible con Vite 8.
-- Una clave de Gemini API solo para las funciones de CircuitAI.
+### 1. Instalar Node.js
 
-## Instalación y ejecución
+Instala una versión de Node.js compatible con Vite 8. Después, abre una nueva
+ventana de PowerShell y comprueba que Node y npm estén disponibles:
 
-Desde esta carpeta:
+```powershell
+node --version
+npm --version
+```
+
+### 2. Abrir la carpeta del proyecto
+
+En PowerShell, cambia a la carpeta que contiene este README:
+
+```powershell
+cd "D:\git\luis-fernando-gamba-bedoya-tam\Actividades\Local_host_modelos_modelos_TAM"
+```
+
+Si copiaste el proyecto a otra ubicación, usa esa ruta en el comando `cd`.
+
+### 3. Instalar dependencias
+
+Este paso solo es necesario la primera vez o cuando cambien las dependencias:
 
 ```powershell
 npm install
+```
+
+### 4. Iniciar el servidor local
+
+```powershell
 npm run dev
 ```
 
-Abre `http://localhost:3000`. El comando inicia Express y sirve la interfaz de
-Vite durante el desarrollo.
+Cuando aparezca el mensaje de que TAM Lab está escuchando en el puerto 3000,
+abre esta dirección en el navegador:
 
-Para compilar la versión de producción y ejecutarla:
+**http://localhost:3000**
+
+El comando inicia el backend y sirve la interfaz web; no hace falta ejecutar
+otro servidor de frontend en una segunda terminal. Para detenerlo, vuelve a
+PowerShell y presiona `Ctrl+C`.
+
+### Cambiar el puerto
+
+Si el puerto 3000 ya está ocupado, detén el proceso y ejecuta:
 
 ```powershell
-npm run build
-$env:NODE_ENV = "production"
-npm start
+$env:PORT = "3001"
+npm run dev
 ```
 
-El servidor utiliza el puerto `3000` de forma predeterminada. Se puede cambiar
-con la variable de entorno `PORT`.
+En ese caso abre **http://localhost:3001**. La variable solo se aplica a la
+ventana actual de PowerShell.
 
-## Configurar CircuitAI
+## CircuitAI (opcional)
 
-La clave `GEMINI_API_KEY` se lee únicamente en el backend. En PowerShell,
-defínela en la sesión antes de iniciar la aplicación:
+Las secciones **Inicio**, **Scratchpad** y **MNIST** funcionan sin una clave
+de Gemini. CircuitAI sí la requiere. Configúrala en la misma ventana de
+PowerShell antes de iniciar la aplicación:
 
 ```powershell
 $env:GEMINI_API_KEY = "tu-clave-de-gemini"
 npm run dev
 ```
 
-No publiques ni compartas la clave. Las funciones MNIST y Scratchpad no
-requieren una clave de Gemini.
+No escribas la clave en el código ni la subas a GitHub. Al cerrar PowerShell,
+la variable de entorno de esa sesión deja de estar disponible.
+
+## Compilar la interfaz
+
+Para comprobar que el frontend se puede compilar:
+
+```powershell
+npm run lint
+npm run build
+```
 
 ## Secciones
 
