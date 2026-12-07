@@ -1,0 +1,32 @@
+{
+  "version_esquema": "1.1",
+  "placa": "SIN****",
+  "fuente": {
+    "sistema": "SIMIT",
+    "url": "file:///mnt/c/WebSearch_SIMIT/tests/fixtures/simit_simulado.html?modal=ninguno",
+    "origen": "pagina_local_prueba"
+  },
+  "fecha_consulta": "2026-11-29T03:32:09-05:00",
+  "estado_consulta": "SIN_INFRACCIONES",
+  "consulta_exitosa": true,
+  "tiene_infracciones": false,
+  "cantidad_infracciones": 0,
+  "cantidad_extraida": 0,
+  "cantidad_total_sitio": null,
+  "moneda": "COP",
+  "infracciones": [],
+  "acuerdos_pago": [],
+  "resumen_sitio": null,
+  "advertencias": [],
+  "error": null,
+  "diagnostico": {
+    "etapa": "resultado",
+    "duracion_s": 2.47,
+    "modales_cerrados": 0,
+    "http_backend": null,
+    "http_pagina": 200,
+    "url_final": "file:///mnt/c/WebSearch_SIMIT/tests/fixtures/simit_simulado.html?modal=ninguno#/estado-cuenta",
+    "reintentos": 0,
+    "reutilizado": false
+  }
+}

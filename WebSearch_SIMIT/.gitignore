@@ -1,0 +1,37 @@
+# Entorno y navegadores locales (se reproducen con scripts/etapa0_setup.sh)
+.venv/
+.venv.fallido_*/
+browsers/
+
+# Cachés de Python y pytest
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Temporales
+*.tmp
+*.swp
+*~
+.prueba_escritura.*
+.DS_Store
+Thumbs.db
+
+# Credenciales y configuración sensible
+.env
+.env.*
+*.key
+*.pem
+secrets*
+credenciales*
+
+# Registros, capturas y resultados que pueden contener datos personales
+logs/
+*.log
+resultados_reales/
+capturas/
+*.har
+playwright-report/
+test-results/
+# Perfiles y sesiones de navegador
+perfil_navegador/
+storage_state*.json

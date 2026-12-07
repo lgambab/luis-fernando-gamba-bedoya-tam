@@ -1,0 +1,86 @@
+{
+  "version_esquema": "1.1",
+  "placa": "MUL****",
+  "fuente": {
+    "sistema": "SIMIT",
+    "url": "file:///mnt/c/WebSearch_SIMIT/tests/fixtures/simit_simulado.html?modal=ninguno",
+    "origen": "pagina_local_prueba"
+  },
+  "fecha_consulta": "2026-11-29T03:32:07-05:00",
+  "estado_consulta": "CON_INFRACCIONES",
+  "consulta_exitosa": true,
+  "tiene_infracciones": true,
+  "cantidad_infracciones": 3,
+  "cantidad_extraida": 3,
+  "cantidad_total_sitio": 3,
+  "moneda": "COP",
+  "infracciones": [
+    {
+      "tipo_registro": "COMPARENDO",
+      "numero": "99999999000000000011",
+      "codigo_infraccion": "C02",
+      "descripcion": "Descripción sintética de prueba",
+      "fecha": "2024-03-12",
+      "tipo_fecha": "imposición",
+      "estado": "Pendiente",
+      "secretaria": "Secretaría Sintética",
+      "valor": 604100,
+      "valor_a_pagar": 302050,
+      "placa": "MUL****",
+      "advertencias": [
+        "la tabla muestra solo la primera infracción; puede haber más en el detalle"
+      ]
+    },
+    {
+      "tipo_registro": "COMPARENDO",
+      "numero": "99999999000000000012",
+      "codigo_infraccion": "D12",
+      "descripcion": "Otra descripción sintética",
+      "fecha": "2024-03-12",
+      "tipo_fecha": "imposición",
+      "estado": "Pendiente",
+      "secretaria": "Secretaría Sintética",
+      "valor": 604100,
+      "valor_a_pagar": 302050,
+      "placa": "MUL****",
+      "advertencias": [
+        "la tabla muestra solo la primera infracción; puede haber más en el detalle"
+      ]
+    },
+    {
+      "tipo_registro": "MULTA",
+      "numero": "RES-SIM-13",
+      "codigo_infraccion": "B01",
+      "descripcion": "Descripción sintética de prueba",
+      "fecha": "2023-06-05",
+      "tipo_fecha": "resolución",
+      "estado": "Cobro coactivo",
+      "secretaria": "Secretaría Sintética",
+      "valor": 1200000,
+      "valor_a_pagar": 1200000,
+      "placa": "MUL****",
+      "advertencias": [
+        "la tabla muestra solo la primera infracción; puede haber más en el detalle"
+      ]
+    }
+  ],
+  "acuerdos_pago": [],
+  "resumen_sitio": {
+    "comparendos": 2,
+    "multas": 1,
+    "acuerdos": 0,
+    "total": 1000000
+  },
+  "advertencias": [],
+  "error": null,
+  "diagnostico": {
+    "etapa": "resultado",
+    "duracion_s": 3.2,
+    "modales_cerrados": 0,
+    "http_backend": null,
+    "http_pagina": 200,
+    "url_final": "file:///mnt/c/WebSearch_SIMIT/tests/fixtures/simit_simulado.html?modal=ninguno#/estado-cuenta",
+    "reintentos": 0,
+    "reutilizado": false
+  }
+}

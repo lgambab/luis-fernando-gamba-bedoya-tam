@@ -1,0 +1,38 @@
+{
+  "version_esquema": "1.1",
+  "placa": "ABC***",
+  "fuente": {
+    "sistema": "SIMIT",
+    "url": "file:///ruta/inexistente/simit.html",
+    "origen": "pagina_local_prueba"
+  },
+  "fecha_consulta": "2026-11-29T03:32:23-05:00",
+  "estado_consulta": "ERROR_NAVEGACION",
+  "consulta_exitosa": false,
+  "tiene_infracciones": null,
+  "cantidad_infracciones": null,
+  "cantidad_extraida": null,
+  "cantidad_total_sitio": null,
+  "moneda": "COP",
+  "infracciones": null,
+  "acuerdos_pago": null,
+  "resumen_sitio": null,
+  "advertencias": [],
+  "error": {
+    "tipo": "ERROR_NAVEGACION",
+    "causa": "recurso_no_encontrado",
+    "mensaje": "Page.goto: net::ERR_FILE_NOT_FOUND at file:///ruta/inexistente/simit.html",
+    "etapa": "carga",
+    "http_estado": null
+  },
+  "diagnostico": {
+    "etapa": "carga",
+    "duracion_s": 1.57,
+    "modales_cerrados": 0,
+    "http_backend": null,
+    "http_pagina": null,
+    "url_final": "about:blank",
+    "reintentos": 0,
+    "reutilizado": false
+  }
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Formulario de prueba local - Etapa 0</title>
+</head>
+<body>
+  <!-- Página SINTÉTICA y controlada. No reproduce el SIMIT ni contiene datos reales. -->
+  <h1>Formulario de prueba local</h1>
+  <form id="formulario" onsubmit="return false;">
+    <label for="entrada">Texto de prueba</label>
+    <input id="entrada" name="entrada" type="text" autocomplete="off">
+    <button id="enviar" type="button">Enviar</button>
+  </form>
+  <div id="resultado" role="status" aria-live="polite" data-estado="vacio"></div>
+  <script>
+    document.getElementById("enviar").addEventListener("click", function () {
+      var valor = document.getElementById("entrada").value.trim();
+      var res = document.getElementById("resultado");
+      // Respuesta asíncrona breve para ejercitar esperas explícitas, no pausas fijas.
+      setTimeout(function () {
+        res.textContent = "Recibido: " + valor.toUpperCase();
+        res.setAttribute("data-estado", "listo");
+      }, 300);
+    });
+  </script>
+</body>
+</html>

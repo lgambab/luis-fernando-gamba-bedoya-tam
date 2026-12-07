@@ -1,0 +1,38 @@
+{
+  "version_esquema": "1.1",
+  "placa": "ABC***",
+  "fuente": {
+    "sistema": "SIMIT",
+    "url": "http://127.0.0.1:45375/",
+    "origen": "pagina_local_prueba"
+  },
+  "fecha_consulta": "2026-11-29T03:32:32-05:00",
+  "estado_consulta": "ACCESO_RESTRINGIDO",
+  "consulta_exitosa": false,
+  "tiene_infracciones": null,
+  "cantidad_infracciones": null,
+  "cantidad_extraida": null,
+  "cantidad_total_sitio": null,
+  "moneda": "COP",
+  "infracciones": null,
+  "acuerdos_pago": null,
+  "resumen_sitio": null,
+  "advertencias": [],
+  "error": {
+    "tipo": "ACCESO_RESTRINGIDO",
+    "causa": "http_403",
+    "mensaje": "El sitio respondió HTTP 403.",
+    "etapa": "carga",
+    "http_estado": 403
+  },
+  "diagnostico": {
+    "etapa": "carga",
+    "duracion_s": 1.58,
+    "modales_cerrados": 0,
+    "http_backend": null,
+    "http_pagina": 403,
+    "url_final": "http://127.0.0.1:45375/",
+    "reintentos": 0,
+    "reutilizado": false
+  }
+}

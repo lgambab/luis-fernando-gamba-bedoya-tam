@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- PÁGINA SIMULADA para pruebas locales de la ETAPA 2. NO es el SIMIT.
+     Reproduce solo los selectores verificados en la ETAPA 1 (docs/inspeccion_simit.md §4).
+     Valores sintéticos: SINREG1 → sin registros; CONREG1 → tabla; CAPTCHA1 → modal CAPTCHA;
+     ERROR1 → mensaje de error; LENTO1 → sin respuesta (tiempo agotado).
+     Parámetro ?modal= : carga (predeterminado) | retraso[&ms=700] | ninguno | sincierre | atascado
+       | oculto_primero (un .modal.show oculto precede al visible) | reaparece (vuelve a abrirse al escribir, antes del envío)
+       | boton_ambiguo (un botón de cierre oculto precede al visible)
+       | captcha (visible) | captcha_none (display:none) | captcha_hidden (visibility:hidden)
+     Valores: TABLAAJENA1 → resultados sin mensaje de "sin registros" y con una tabla ajena;
+              DESCONOCIDO1 → ruta de resultados sin señal reconocible.
+     ETAPA 3 (DATOS SINTÉTICOS, reproducen la estructura de la plantilla oficial EstadoCuenta.html):
+       UNA0001 una infracción completa · MULTI01 tres registros · FALTA01 campos faltantes ·
+       FORMAT01 formatos de moneda/fecha · SINCOD1 sin código · DUPLI01 fila duplicada ·
+       DINAMI1 filas que llegan con retraso · PARCIA1 resumen que no cuadra · INESP01 estructura inesperada ·
+       PAGIN01 20 filas con paginación del sitio · ACUERD1 solo acuerdos de pago · VACIA01 tabla sin filas -->
+<html lang="es">
+<head><meta charset="utf-8"><title>SIMULACIÓN SIMIT (local)</title>
+<style>
+  .oculto{display:none} .modal{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center}
+  .modal.show{display:flex}
+  #modalInformation .caja{background:#fff;padding:2em} #whcModal{border:3px solid red;padding:1em}
+</style></head>
+<body>
+<p><strong>Página simulada local — no es el SIMIT.</strong></p>
+<div id="mainView">
+  <section id="vistaInicio">
+    <h1>Estado de cuenta</h1>
+    <form id="formGetEstadoCuenta" role="search" aria-label="Formulario consulta" novalidate>
+      <input id="txtBusqueda" name="txtBusqueda" type="text" aria-label="Número de identificación o placa del vehículo">
+      <button type="submit" id="consultar" aria-label="Consultar estado de cuenta">🔍</button>
+    </form>
+  </section>
+  <section id="vistaResultados" class="oculto">
+    <h3>Estado de cuenta</h3>
+    <form><input type="text"><button type="submit" id="btnNumDocPlaca" aria-label="Realizar consulta">🔍</button>
+      <div id="messageErrorTxtBusqueda"></div></form>
+    <div id="contenido"></div>
+  </section>
+</div>
+<div id="modalOculto" class="modal fade show" style="display:none"><div class="caja">Modal oculto
+  <button type="button" class="close modal-info-close" aria-label="Close">×</button></div></div>
+<div id="modalInformation" class="modal fade"><div class="caja">Aviso informativo simulado
+  <button type="button" class="close modal-info-close" aria-label="Close" style="display:none" id="cierreOculto">×</button>
+  <button type="button" class="close modal-info-close" aria-label="Close" id="cierreVisible"><span class="modal-info-close" aria-hidden="true">×</span></button></div></div>
+<div id="modalSinCierre" class="modal fade"><div class="caja">Aviso simulado sin botón de cierre</div></div>
+<div id="loader" class="loader"></div>
+<div id="whcModal" class="modal fade"><div class="caja">Verificación humana simulada
+  <button type="button" class="close" aria-label="Close">×</button></div></div>
+<script>
+  const q = new URLSearchParams(location.search), modo = q.get('modal') || 'carga';
+  const mostrar = id => document.getElementById(id).classList.add('show');
+  let cierres = 0;
+  document.getElementById('cierreVisible').addEventListener('click', () => {
+    if (modo === 'atascado') return;
+    document.getElementById('modalInformation').classList.remove('show');
+    cierres++;
+  });
+  // 'reaparece': la ventana vuelve a abrirse cuando se escribe la placa (antes del envío)
+  document.getElementById('txtBusqueda').addEventListener('input', () => {
+    if (modo === 'reaparece' && cierres === 1) { cierres++; mostrar('modalInformation'); }
+  });
+  if (modo !== 'boton_ambiguo') document.getElementById('cierreOculto').remove();
+  if (modo !== 'oculto_primero') document.getElementById('modalOculto').remove();
+  if (['carga', 'atascado', 'oculto_primero', 'reaparece', 'boton_ambiguo'].includes(modo)) mostrar('modalInformation');
+  if (modo === 'retraso') setTimeout(() => mostrar('modalInformation'), Number(q.get('ms') || 700));
+  if (modo === 'sincierre') mostrar('modalSinCierre');
+  if (modo === 'captcha') setTimeout(() => mostrar('whcModal'), 300);
+  if (modo === 'captcha_none') { const w = document.getElementById('whcModal'); w.style.display = 'none'; }
+  if (modo === 'captcha_hidden') { mostrar('whcModal'); document.getElementById('whcModal').style.visibility = 'hidden'; }
+  document.getElementById('formGetEstadoCuenta').addEventListener('submit', ev => {
+    ev.preventDefault();
+    const v = document.getElementById('txtBusqueda').value.trim().toUpperCase();
+    setTimeout(() => {  // respuesta asíncrona simulada
+      if (v === 'LENTO1') return;
+      if (v === 'CAPTCHA1') { mostrar('whcModal'); return; }
+      location.hash = '#/estado-cuenta';
+      document.getElementById('vistaInicio').classList.add('oculto');
+      document.getElementById('vistaResultados').classList.remove('oculto');
+      const c = document.getElementById('contenido');
+      if (v === 'SINREG1') c.innerHTML = '<h3>No tienes comparendos ni multas registradas en Simit </h3>';
+      else if (CASOS[v]) CASOS[v](c);
+      else if (v === 'TABLAAJENA1') c.innerHTML = '<p>Publicidad</p><table class="ajena"><thead><tr><th>Noticia</th></tr></thead><tbody><tr><td>Tabla ajena sintética</td></tr></tbody></table>';
+      else if (v === 'DESCONOCIDO1') c.innerHTML = '<p>Contenido sin señal reconocible</p>';
+      else if (v === 'CONREG1') c.innerHTML = '<table id="tablaMultasSimulada"><thead><tr><th>Tipo</th><th>Valor</th></tr></thead><tbody><tr><td>SIMULADO</td><td>0</td></tr></tbody></table>';
+      else document.getElementById('messageErrorTxtBusqueda').textContent = 'Error simulado del sitio';
+    }, 400);
+  });
+
+  // ---------- ETAPA 3: generadores de resultados SINTÉTICOS (estructura de la plantilla oficial) ----------
+  const fila = o => `<tr class="page-row"${o.oculta ? ' style="display: none;"' : ''}>
+    <td data-label="Tipo"><a id="verDetalle" role="button" href="#" class="text-primary pointer fs-13"><u>${o.numero ?? ''}</u></a>
+      <p class="mb-0 text-muted font-weight-bold">${o.tipo ?? 'Comparendo'}</p>
+      ${o.fecha === null ? '' : `<span class="fs-13"> ${o.etiquetaFecha ?? 'Fecha imposición'}: ${o.fecha ?? '12/03/2024'} </span>`}</td>
+    <td data-label="Notificación"><span>No aplica</span></td>
+    <td data-label="Placa"> ${o.placa ?? 'SIM000'} </td>
+    <td data-label="Secretaría">${o.secretaria ?? 'Secretaría Sintética'} ${o.ditra ? '<p class="mb-0 text-muted fs-12">VÍA NACIONAL</p>' : ''}</td>
+    <td data-label="Infracción" class="text-left details-control">
+      <span class="d-inline-flex popover-infraccion" data-toggle="popover" ${o.descripcion === null ? '' : `data-content="${o.descripcion ?? 'Descripción sintética de prueba'}"`}>
+        <em class="bx bx-user"></em>${o.codigo === null ? '' : `<label class="mb-0 fs-14 font-weight-bold text-dark"><span>${o.codigo ?? 'C02'}... </span></label>`}</span>
+      <div id="divProyeccion" style="display: none"><label>Número de identificación: </label><span>****9999</span></div></td>
+    <td data-label="Estado"> ${o.estado ?? 'Pendiente'} <p class="mb-0 text-muted fs-12">No tiene curso</p></td>
+    <td data-label="Valor" class="text-right"> ${o.valor ?? '$ 604.100'} <p class="mb-0 fs-12">Interés $ 1.000</p></td>
+    <td data-label="Valor a pagar" class="text-right font-weight-bold"> ${o.pagar ?? '$ 302.050'} <p class="mb-0 fs-12">Detalle Pago</p>
+      <div style="display: none"><span>Valor</span><span>$ 999.999</span></div></td>
+    <td data-label="Selecciona para pagar"></td></tr>`;
+  const cab = `<thead><tr><th>Tipo</th><th>Notificación</th><th>Placa</th><th>Secretaría</th><th>Infracción</th><th>Estado</th><th>Valor</th><th>Valor a pagar</th><th></th></tr></thead>`;
+  const tabla = filas => `<h6>Comparendos y Multas</h6><table class="table" id="multaTable">${cab}<tbody>${filas.map(fila).join('')}</tbody></table>`;
+  const resumen = (c, m, a, t) => `<div id="resumenEstadoCuenta"><label>Resumen</label>
+    <label>Comparendos: </label><span><strong>${c}</strong></span><label>Multas: </label><span><strong>${m}</strong></span>
+    <label>Acuerdos de pago: </label><span><strong>${a}</strong></span><label>Total: </label><span><strong>${t}</strong></span></div>`;
+  const acuerdos = `<h6>Acuerdos de pago</h6><table class="table" id="acuerdoPagoTable"><thead><tr><th>Número acuerdo</th><th>Secretaria</th><th>Estado</th><th>Valor acuerdo</th><th>Pendiente</th></tr></thead>
+    <tbody><tr><td data-label="Número acuerdo"> AP-SIM-1 <p class="mb-0 fs-12">01/02/2024</p><a>Detalle</a></td><td>Secretaría Sintética</td><td>Vigente</td>
+    <td data-label="Valor acuerdo"> $ 1.000.000</td><td data-label="Pendiente"> $ 400.000 <p class="mb-0 fs-12">Interés $ 5.000</p></td></tr></tbody></table>`;
+  const CASOS = {
+    UNA0001: c => c.innerHTML = resumen(1, 0, 0, '$ 302.050') + tabla([{numero: '99999999000000000001', placa: 'UNA0001'}]),
+    MULTI01: c => c.innerHTML = resumen(2, 1, 0, '$ 1.000.000') + tabla([
+      {numero: '99999999000000000011', codigo: 'C02', placa: 'MULTI01'},
+      {numero: '99999999000000000012', codigo: 'D12', descripcion: 'Otra descripción sintética', ditra: true, placa: 'MULTI01'},
+      {numero: 'RES-SIM-13', tipo: 'Multa', etiquetaFecha: 'Fecha resolución', fecha: '05/06/2023', codigo: 'B01', estado: 'Cobro coactivo', valor: '$ 1.200.000', pagar: '$ 1.200.000', placa: 'MULTI01'}]),
+    FALTA01: c => c.innerHTML = tabla([{numero: '99999999000000000021', descripcion: null, fecha: null, valor: '', pagar: ' ', placa: 'FALTA01'}]),
+    FORMAT01: c => c.innerHTML = tabla([
+      {numero: 'F1', valor: '$1,234,567.00', pagar: 'COP 50000', fecha: '2024-03-12'},
+      {numero: 'F2', valor: '$ 604.100', pagar: '$ 0', fecha: '12/03/2024 10:15:00'},
+      {numero: 'F3', valor: 'No disponible', pagar: '$ 1.500,50', fecha: '31/02/2024'}]),
+    SINCOD1: c => c.innerHTML = tabla([{numero: '99999999000000000031', codigo: null}]),
+    DUPLI01: c => { const o = {numero: '99999999000000000041'}; c.innerHTML = tabla([o, o]); },
+    DINAMI1: c => { c.innerHTML = resumen(3, 0, 0, '$ 906.150') + tabla([]);
+      const tb = c.querySelector('#multaTable tbody'); let n = 0;
+      document.getElementById('loader').classList.add('active');
+      const t = setInterval(() => { tb.insertAdjacentHTML('beforeend', fila({numero: 'DIN' + (++n)}));
+        if (n === 3) { clearInterval(t); document.getElementById('loader').classList.remove('active'); } }, 400); },
+    PARCIA1: c => c.innerHTML = resumen(3, 0, 0, '$ 906.150') + tabla([{numero: 'P1'}, {numero: 'P2'}]),
+    INESP01: c => c.innerHTML = '<table id="multaTable"><thead><tr><th>Columna</th></tr></thead><tbody><tr class="page-row"><td>dato inesperado</td></tr></tbody></table>',
+    PAGIN01: c => c.innerHTML = resumen(20, 0, 0, '$ 0') + tabla([...Array(20).keys()].map(i => ({numero: 'PG' + (i + 1), oculta: i >= 15}))),
+    ACUERD1: c => c.innerHTML = resumen(0, 0, 1, '$ 400.000') + acuerdos,
+    VACIA01: c => c.innerHTML = tabla([]),
+  };
+</script>
+</body></html>

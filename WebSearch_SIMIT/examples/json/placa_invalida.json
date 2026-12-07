@@ -1,0 +1,38 @@
+{
+  "version_esquema": "1.1",
+  "placa": null,
+  "fuente": {
+    "sistema": "SIMIT",
+    "url": "file:///mnt/c/WebSearch_SIMIT/tests/fixtures/simit_simulado.html?modal=ninguno",
+    "origen": "pagina_local_prueba"
+  },
+  "fecha_consulta": "2026-11-29T03:32:21-05:00",
+  "estado_consulta": "ENTRADA_INVALIDA",
+  "consulta_exitosa": false,
+  "tiene_infracciones": null,
+  "cantidad_infracciones": null,
+  "cantidad_extraida": null,
+  "cantidad_total_sitio": null,
+  "moneda": "COP",
+  "infracciones": null,
+  "acuerdos_pago": null,
+  "resumen_sitio": null,
+  "advertencias": [],
+  "error": {
+    "tipo": "ENTRADA_INVALIDA",
+    "causa": "caracteres_no_permitidos",
+    "mensaje": "Solo se admiten letras A-Z y dígitos; los separadores distintos del espacio, los saltos de línea y las letras con tilde no se corrigen.",
+    "etapa": "validacion",
+    "http_estado": null
+  },
+  "diagnostico": {
+    "etapa": "validacion",
+    "duracion_s": 0.0,
+    "modales_cerrados": 0,
+    "http_backend": null,
+    "http_pagina": null,
+    "url_final": null,
+    "reintentos": 0,
+    "reutilizado": false
+  }
+}
