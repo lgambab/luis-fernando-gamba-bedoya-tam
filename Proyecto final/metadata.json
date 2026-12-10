@@ -1,0 +1,6 @@
+{
+  "name": "PlacaSIMIT — Detección de Matrículas, SIMIT y RAG Legal",
+  "description": "Sistema integral de aprendizaje de máquinas para detección OBB y OCR de placas colombianas, consulta web en SIMIT y asistente RAG sobre documentos PDF de tránsito.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
